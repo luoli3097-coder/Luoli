@@ -1,0 +1,39 @@
+name: Validate catalog
+
+on:
+  push:
+    paths:
+      - "catalog/**"
+      - ".github/workflows/validate-catalog.yml"
+  pull_request:
+    paths:
+      - "catalog/**"
+      - ".github/workflows/validate-catalog.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON syntax
+        run: python -m json.tool catalog/official_sources.json > /dev/null
+      - name: Check adult-only policy flags
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          data = json.loads(Path("catalog/official_sources.json").read_text())
+          assert data["minimum_age"] == 18
+          policy = data["policy"]
+          assert policy["adult_only"] is True
+          assert policy["exclude_minor_or_ambiguous_age_content"] is True
+          assert policy["no_paywall_bypass"] is True
+          assert policy["no_unlicensed_mirror_scraping"] is True
+          assert policy["official_sites_only"] is True
+          for group in ("anime", "manga"):
+              assert isinstance(data[group], list) and data[group]
+              for item in data[group]:
+                  assert item["url"].startswith("https://")
+          print("Catalog validation passed.")
+          PY
