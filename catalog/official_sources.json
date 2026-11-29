@@ -1,0 +1,52 @@
+{
+  "name": "Luoli Legal Adult Media Directory",
+  "version": 1,
+  "minimum_age": 18,
+  "policy": {
+    "adult_only": true,
+    "exclude_minor_or_ambiguous_age_content": true,
+    "no_paywall_bypass": true,
+    "no_unlicensed_mirror_scraping": true,
+    "official_sites_only": true
+  },
+  "manga": [
+    {
+      "name": "FAKKU",
+      "url": "https://www.fakku.net/",
+      "type": "Licensed adult manga and doujinshi",
+      "access": "Use the publisher's official access and payment rules"
+    },
+    {
+      "name": "Irodori Comics",
+      "url": "https://irodoricomics.com/",
+      "type": "Artist-licensed comics and doujinshi",
+      "access": "Use the official storefront; availability and pricing vary"
+    },
+    {
+      "name": "Project-H",
+      "url": "https://project-h.com/",
+      "type": "Adult manga publisher and storefront",
+      "access": "Use the official storefront; availability varies"
+    }
+  ],
+  "anime": [
+    {
+      "name": "FAKKU",
+      "url": "https://www.fakku.net/",
+      "type": "Official adult manga and video publisher",
+      "access": "Check current official video availability"
+    },
+    {
+      "name": "AnimeFesta",
+      "url": "https://animefesta.iowl.jp/",
+      "type": "Official Japanese anime streaming service",
+      "access": "Region, language, and subscription restrictions may apply"
+    },
+    {
+      "name": "Prime Video",
+      "url": "https://www.primevideo.com/",
+      "type": "Licensed streaming platform",
+      "access": "Check the current India catalog; mature titles and versions vary by region"
+    }
+  ]
+}
